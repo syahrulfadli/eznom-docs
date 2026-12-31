@@ -28,6 +28,10 @@ Buka router → **PPPoE → Peta Pelanggan**
 | 🟠 Oranye | Isolir |
 | ⚫ Abu-abu | Suspended |
 
+Kalau ONT pelanggan sudah [tersambung ke ACS](/panduan/pppoe/ont), pilihan warna **Redaman** di panel
+**Layer** mewarnai titik menurut redaman: hijau normal, kuning di bawah −25 dBm, merah di bawah −27 dBm,
+dan abu-abu bila tidak ada data dalam 24 jam terakhir.
+
 ### Popup Informasi
 
 Klik marker untuk melihat:

@@ -67,6 +67,13 @@ export const tasks = [
   },
   {
     category: 'pppoe',
+    title: 'Memantau dan mengatur ONT pelanggan',
+    desc: 'Cek redaman, restart ONT, dan ganti WiFi tanpa ke lokasi.',
+    link: '/panduan/pppoe/ont',
+    keywords: 'acs ont onu tr069 genieacs redaman restart ganti password wifi ssid modem',
+  },
+  {
+    category: 'pppoe',
     title: 'Mengirim kontrak untuk ditandatangani',
     desc: 'Pelanggan membaca dan tanda tangan dari ponsel.',
     link: '/panduan/pppoe/kontrak#mengirim-link-kontrak',

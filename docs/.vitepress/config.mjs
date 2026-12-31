@@ -63,6 +63,7 @@ export default defineConfig({
           { text: 'Portal Bayar Pelanggan', link: '/panduan/pppoe/portal-pembayaran' },
           { text: 'Kontrak Digital', link: '/panduan/pppoe/kontrak' },
           { text: 'Peta Pelanggan', link: '/panduan/pppoe/peta' },
+          { text: 'Perangkat ONT (ACS)', link: '/panduan/pppoe/ont' },
           { text: 'Backup & Pindah Pelanggan', link: '/panduan/pppoe/backup-migrasi' },
         ],
       },

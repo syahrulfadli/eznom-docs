@@ -217,6 +217,7 @@ menghubungi tim kecuali pembayaran sudah dilakukan tapi langganan belum aktif (e
 | **Portal Reseller** | Portal tempat reseller top up saldo dan membeli voucher sendiri, di `…/reseller/{id-router}/login`. |
 | **Sub-pengguna** | Staf dengan login sendiri dan izin per modul (Lihat/Tambah/Edit/Hapus). |
 | **Akses Jarak Jauh** | Halaman untuk membuka/menutup port **Winbox** router di server VPN eznom. |
+| **ACS / Perangkat ONT** | Server yang menerima laporan ONT pelanggan lewat TR-069. Dari halaman **PPPoE → Perangkat ONT** operator memantau redaman, merestart ONT, dan mengubah WiFi. |
 | **Remote Perangkat / Remote Modem** | Membuka web interface modem/perangkat di jaringan pelanggan dari panel. |
 
 ---
@@ -242,6 +243,8 @@ menghubungi tim kecuali pembayaran sudah dilakukan tapi langganan belum aktif (e
 | Logo halaman isolir | PNG/JPG/SVG/WebP, maks. 2 MB |
 | Backup konfigurasi router | setiap hari 02:00; disimpan 7 terbaru + 1/minggu selama 4 minggu + 1/bulan selama 6 bulan |
 | Akses Winbox dari halaman Akses Jarak Jauh | paling lama 24 jam untuk "semua IP"; "Selalu terbuka" hanya untuk IP tertentu |
+| Pembaruan data ONT (ACS) | sekitar setiap 15 menit; ONT baru muncul dalam ±20 menit |
+| Batas ONT | mengikuti paket, dihitung per akun; ONT yang tidak melapor 30 hari tidak dihitung |
 | Sesi Remote Modem mode VPN Tunnel | satu sesi bersamaan per router |
 | Router putus sebelum dikabari | putus < 2 menit yang pulih sendiri tidak dikabarkan |
 | Data router setelah langganan habis | dihapus 90 hari setelah berakhir (3 email peringatan dulu) |
@@ -821,6 +824,29 @@ Panduan: https://docs-eznom.noahresourcetech.com/panduan/notifikasi-operator
 - Grafik bulan berjalan terlihat turun karena bulannya belum selesai; ditandai **Berjalan** dan
   tidak ikut rata-rata.
 
+### 6.30 Perangkat ONT (ACS)
+
+Fitur berstatus **alpha**, hanya untuk paket yang memuat **Remote ONT (ACS)**.
+
+- **Tidak ada tombol Aktifkan ACS**: hanya **pemilik akun** yang melihatnya. Sub-pengguna diberi tahu
+  bahwa pemiliknya yang harus mengaktifkan.
+- **"Server ACS sedang penuh"** atau **"ACS sedang diperiksa tim kami"**: permintaan sudah tercatat, tidak
+  perlu diulang. Pemilik menerima email begitu siap. Kalau lebih dari satu hari → eskalasi.
+- **"ACS gagal disiapkan"**: minta klik **Coba lagi** sekali. Kalau tetap gagal → eskalasi.
+- **ONT tidak muncul**: tunggu 20 menit. Periksa internet ONT, ACS URL lengkap dengan `https://`,
+  username/password ACS, dan Periodic Inform. Cek juga tab **Belum cocok**.
+- **ONT ada di tab Belum cocok**: ONT mode bridge atau username PPPoE-nya berbeda dari data pelanggan.
+  Klik **Hubungkan**, cocokkan nomor seri dengan stiker ONT.
+- **Tombol restart/WiFi tidak ada atau terkunci**: model belum didukung, masih ada perintah yang
+  berjalan, ONT di atas batas paket, atau sub-pengguna tidak punya izin **Edit**.
+- **"Password WiFi terkirim"** bukan gagal: password tidak bisa dibaca kembali dari ONT, jadi minta
+  pelanggan mencoba menyambung.
+- eznom **tidak menyimpan** password WiFi pelanggan dan tidak bisa menampilkannya.
+- **Jangan pernah meminta atau menuliskan password ACS di chat.** Pemilik melihatnya sendiri lewat
+  **Sambungkan ONT → Tampilkan**.
+
+Panduan: https://docs-eznom.noahresourcetech.com/panduan/pppoe/ont
+
 ---
 
 ## 7. Yang tidak bisa dilakukan eznom (jawab jujur)
@@ -828,6 +854,7 @@ Panduan: https://docs-eznom.noahresourcetech.com/panduan/notifikasi-operator
 - Membaca mutasi rekening bank otomatis. Transfer manual harus dicatat lewat **Catat Bayar**.
 - Mengirim WA lewat WhatsApp Business API resmi, atau membuka blokir nomor WhatsApp.
 - Menjadi RADIUS server atau mengelola perangkat non-MikroTik (OLT, router merek lain) lewat API.
+  Pengecualian: ONT pelanggan yang didukung, lewat **Perangkat ONT (ACS)**.
 - Membuka port API router untuk aplikasi pihak ketiga lewat jalur eznom.
 - Menarik kuitansi yang sudah terkirim ke pelanggan, atau membatalkan pembayaran yang masuk lewat
   payment gateway (refund diurus di dashboard gateway).
@@ -856,6 +883,7 @@ alternatif yang ada (bila ada), dan tawarkan untuk mencatatnya sebagai permintaa
 | Reseller & persetujuan top up | Router → **Hotspot → Reseller / Top Up Reseller** |
 | Buka port Winbox | Router → **Akses Jarak Jauh** |
 | Remote modem/perangkat | Router → **Remote Perangkat**, atau menu ⋯ pelanggan → **Remote Modem** |
+| Pantau redaman, restart, atau ganti WiFi ONT pelanggan | Router → **PPPoE → Perangkat ONT** |
 | Riwayat pesan ke pelanggan | Router → **Log Notifikasi**, atau detail pelanggan → tab Notifikasi |
 | Hubungkan nomor WA, jadwal pengingat, SMTP | **Pengaturan → Notifikasi** |
 | Payment gateway / rekening transfer | **Pengaturan → Pembayaran** |

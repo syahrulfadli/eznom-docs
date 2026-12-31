@@ -318,6 +318,10 @@ Username, password, profil layanan, IP PPPoE, uptime sesi, dan status sinkronisa
 ### Tab Live Traffic
 Grafik kecepatan download/upload real-time dari sisi pelanggan (diperbarui setiap 5 detik). Memerlukan koneksi VPN router aktif.
 
+### Tab ONT
+Status, redaman, dan WiFi ONT pelanggan, beserta tombol restart dan ganti WiFi. Tampil bila paket Anda
+memuat ACS. Lihat [Perangkat ONT](/panduan/pppoe/ont#mengatur-ont-pelanggan).
+
 ### Tab Lokasi
 Peta interaktif menampilkan lokasi pelanggan berdasarkan koordinat yang tersimpan. Tersedia tombol **Buka di Google Maps** untuk navigasi langsung.
 
