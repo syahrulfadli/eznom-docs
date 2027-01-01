@@ -172,6 +172,14 @@ Redaman juga bisa dilihat di [Peta Pelanggan](/panduan/pppoe/peta#warna-marker) 
 ONT yang tidak terhubung ke pelanggan PPPoE tetap dipantau, dan bisa direstart atau diubah WiFi-nya. Karena
 router-nya tidak diketahui, ONT ini tampil di **semua router** Anda.
 
+### Memberi nama
+
+Supaya mudah dikenali, beri ONT itu nama sendiri, misalnya "Kantor" atau "Masjid RT 02": menu **⋯** di baris
+ONT → **Beri nama**. Nama ini hanya tampil di eznom dan bisa dicari di daftar ONT. Kalau ONT dihubungkan ke
+pelanggan, yang tampil nama pelanggannya.
+
+### Menghubungkan ke pelanggan
+
 Kalau ONT itu sebenarnya milik pelanggan, biasanya ONT-nya mode bridge atau username PPPoE-nya berbeda dari
 data pelanggan. Alasannya tertulis di ikon **ⓘ** di sebelah **Tanpa pelanggan**. Untuk menghubungkannya:
 

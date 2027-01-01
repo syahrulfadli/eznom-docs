@@ -838,7 +838,7 @@ Fitur berstatus **alpha**, hanya untuk paket yang memuat **Remote ONT (ACS)**.
 - **Menu Perangkat ONT di grup PPPoE hilang**: pindah ke menu **ACS → ONT**. Menu **ACS → OLT** masih
   disiapkan; belum ada tanggalnya.
 - **ONT tertulis "Tanpa pelanggan"**: bukan masalah. ONT tidak harus milik pelanggan PPPoE, tetap dipantau dan
-  bisa diatur, dan tampil di semua router. Kalau ONT itu milik pelanggan, ONT-nya mode bridge atau username
+  bisa diatur, dan tampil di semua router. Bisa diberi nama lewat menu ⋯ → **Beri nama**. Kalau ONT itu milik pelanggan, ONT-nya mode bridge atau username
   PPPoE-nya berbeda dari data pelanggan: menu ⋯ → **Hubungkan ke pelanggan**, cocokkan nomor seri dengan stiker ONT.
 - **Jalur ACS terpisah** (opsional): dipakai bila ONT harus tetap melapor walau PPPoE belum dibuat atau
   mati. Eznom memasang VLAN, DHCP, NAT, dan firewall di MikroTik lewat tombol **Jalur ACS**, dengan alokasi
