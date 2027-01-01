@@ -50,7 +50,7 @@ tercatat di [Log Audit](/panduan/pengaturan#log-audit) dan pemilik menerima emai
 
 ### ZTE F670L
 
-1. Buka halaman ONT, lalu masuk ke **Management → ITMS**.
+1. Buka halaman ONT, lalu masuk ke **Network → Remote Management → ITMS**.
 2. Isi **ACS URL**, **Username**, dan **Password** dari dialog.
 3. Centang **Enable Periodic Inform**, lalu isi **Inform Period** sesuai angka di dialog.
 4. Biarkan **Access Username** dan **Access Password** apa adanya, lalu tekan **Submit**.
