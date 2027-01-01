@@ -70,6 +70,7 @@ export default defineConfig({
         text: 'ACS',
         items: [
           { text: 'ONT', link: '/panduan/pppoe/ont' },
+          { text: 'Perangkat yang Didukung', link: '/panduan/acs/perangkat-didukung' },
         ],
       },
       {

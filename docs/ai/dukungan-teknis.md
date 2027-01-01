@@ -126,6 +126,7 @@ Akun eznom (pemilik / tenant)
 └── Router A, Router B, ...   ← unit utama; tiap router punya datanya sendiri
     ├── PPPoE: Pelanggan, Profil, Grup, Billing, Kontrak, Peta, Backup & Pindah Pelanggan
     ├── Hotspot: Profil, Voucher, Template Kartu, Hotspot Users, Reseller, Top Up Reseller, Laporan
+    ├── ACS: ONT (OLT masih disiapkan)
     ├── Keuangan & Insight Bisnis, Inventaris, Peta Jaringan
     ├── Remote Perangkat, Akses Jarak Jauh, Monitor Interface, Info VPN, Log Notifikasi
     └── Pengaturan Router (API, jatuh tempo, tenggang, isolir otomatis, portal reseller, backup)
@@ -217,7 +218,7 @@ menghubungi tim kecuali pembayaran sudah dilakukan tapi langganan belum aktif (e
 | **Portal Reseller** | Portal tempat reseller top up saldo dan membeli voucher sendiri, di `…/reseller/{id-router}/login`. |
 | **Sub-pengguna** | Staf dengan login sendiri dan izin per modul (Lihat/Tambah/Edit/Hapus). |
 | **Akses Jarak Jauh** | Halaman untuk membuka/menutup port **Winbox** router di server VPN eznom. |
-| **ACS / ONT** | Server yang menerima laporan ONT pelanggan lewat TR-069. Dari halaman **ACS → ONT** operator memantau RX Power, merestart ONT, dan mengubah WiFi. |
+| **ACS / ONT** | Server yang menerima laporan ONT pelanggan lewat TR-069. Dari halaman **ACS → ONT** operator memantau RX Power, merestart ONT, mengubah WiFi, dan memasang internet PPPoE di ONT. |
 | **Remote Perangkat / Remote Modem** | Membuka web interface modem/perangkat di jaringan pelanggan dari panel. |
 
 ---
@@ -834,7 +835,7 @@ Fitur berstatus **alpha**, hanya untuk paket yang memuat **Remote ONT (ACS)**.
   perlu diulang. Pemilik menerima email begitu siap. Kalau lebih dari satu hari → eskalasi.
 - **"ACS gagal disiapkan"**: minta klik **Coba lagi** sekali. Kalau tetap gagal → eskalasi.
 - **ONT tidak muncul**: tunggu 20 menit. Periksa internet ONT, ACS URL lengkap dengan `https://`,
-  username/password ACS, dan Periodic Inform. Cek juga tab **Tanpa pelanggan**.
+  username/password ACS, dan Periodic Inform. Cek juga filter **Tanpa pelanggan**.
 - **Menu Perangkat ONT di grup PPPoE hilang**: pindah ke menu **ACS → ONT**. Menu **ACS → OLT** masih
   disiapkan; belum ada tanggalnya.
 - **ONT tertulis "Tanpa pelanggan"**: bukan masalah. ONT tidak harus milik pelanggan PPPoE, tetap dipantau dan
@@ -849,8 +850,21 @@ Fitur berstatus **alpha**, hanya untuk paket yang memuat **Remote ONT (ACS)**.
   belum bisa otomatis, eskalasi atau pakai jalur PPPoE.
 - **Jalur terpasang, tapi ONT tidak dapat IP**: VLAN belum diteruskan di OLT, atau VLAN/tipe WAN di ONT
   keliru (harus TR069, DHCP, VLAN yang sama).
+- **"Apakah ONT merek/model X didukung?"**: jawab dari
+  https://docs-eznom.noahresourcetech.com/panduan/acs/perangkat-didukung. Jangan menebak model yang tidak ada di
+  sana. Kemampuan berbeda tiap model: sebagian baru bisa dipantau dan direstart, belum bisa diubah WiFi-nya.
+  OLT belum ada yang didukung.
+- **Label Unsupported**: model atau firmware belum didukung; hanya status online yang terpantau. **Hanya
+  dipantau**: datanya terbaca, tetapi belum bisa menerima perintah. Keduanya hilang sendiri setelah modelnya
+  didukung. Minta merek, model, dan firmware-nya, lalu catat sebagai permintaan.
 - **Tombol restart/WiFi tidak ada atau terkunci**: model belum didukung, masih ada perintah yang
   berjalan, ONT di atas batas paket, atau sub-pengguna tidak punya izin **Edit**.
+- **Tombol Pasang internet tidak ada**: ONT sudah punya koneksi internet, atau modelnya belum mendukung.
+  **Ganti login tidak ada**: internet dan ACS memakai koneksi yang sama, atau modelnya belum mendukung.
+- **Setelah Ganti login, pelanggan masih online dengan login lama**: login baru dipakai saat ONT menyambung
+  ulang. Minta **Restart ONT**. Kalau sesudahnya tidak bisa online, periksa username dan password di data
+  pelanggan; password lama tidak bisa dikembalikan dari eznom.
+- **ONT terhubung ke pelanggan yang salah dengan keterangan "Dicocokkan lewat IP"**: menu ⋯ → **Ganti pelanggan**.
 - **"Password WiFi terkirim"** bukan gagal: password tidak bisa dibaca kembali dari ONT, jadi minta
   pelanggan mencoba menyambung.
 - eznom **tidak menyimpan** password WiFi pelanggan dan tidak bisa menampilkannya.
@@ -895,7 +909,7 @@ alternatif yang ada (bila ada), dan tawarkan untuk mencatatnya sebagai permintaa
 | Reseller & persetujuan top up | Router → **Hotspot → Reseller / Top Up Reseller** |
 | Buka port Winbox | Router → **Akses Jarak Jauh** |
 | Remote modem/perangkat | Router → **Remote Perangkat**, atau menu ⋯ pelanggan → **Remote Modem** |
-| Pantau RX Power (sering disebut redaman), restart, atau ganti WiFi ONT pelanggan | Router → **ACS → ONT** |
+| Pantau RX Power (sering disebut redaman), restart, ganti WiFi, atau pasang internet di ONT pelanggan | Router → **ACS → ONT** |
 | Riwayat pesan ke pelanggan | Router → **Log Notifikasi**, atau detail pelanggan → tab Notifikasi |
 | Hubungkan nomor WA, jadwal pengingat, SMTP | **Pengaturan → Notifikasi** |
 | Payment gateway / rekening transfer | **Pengaturan → Pembayaran** |

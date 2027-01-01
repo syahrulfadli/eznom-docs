@@ -68,9 +68,16 @@ export const tasks = [
   {
     category: 'pppoe',
     title: 'Memantau dan mengatur ONT',
-    desc: 'Cek redaman, restart ONT, dan ganti WiFi tanpa ke lokasi.',
+    desc: 'Cek RX Power, restart ONT, ganti WiFi, dan pasang internet tanpa ke lokasi.',
     link: '/panduan/pppoe/ont',
-    keywords: 'acs ont onu tr069 genieacs redaman restart ganti password wifi ssid modem',
+    keywords: 'acs ont onu tr069 genieacs rx power redaman restart ganti password wifi ssid modem pasang internet login pppoe',
+  },
+  {
+    category: 'pppoe',
+    title: 'Mengecek ONT yang didukung',
+    desc: 'Merek, model, dan firmware ONT yang bisa dipantau dan diatur.',
+    link: '/panduan/acs/perangkat-didukung',
+    keywords: 'acs ont onu genieacs daftar perangkat didukung supported device huawei zte zicg zteg rteg hwtc yekf firmware',
   },
   {
     category: 'pppoe',

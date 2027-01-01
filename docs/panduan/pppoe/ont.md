@@ -1,8 +1,8 @@
 # ONT (ACS)
 
-Menu **ACS → ONT** menampilkan ONT langsung dari eznom: apakah ONT masih melapor, berapa RX Power-nya, dan
-firmware apa yang dipakai. Untuk model yang didukung, Anda juga bisa merestart ONT dan mengubah WiFi-nya
-tanpa datang ke lokasi.
+Menu **ACS → ONT** di grup **Manajemen** menampilkan ONT langsung dari eznom: apakah ONT online, berapa RX
+Power-nya, dan firmware apa yang dipakai. Untuk model yang didukung, Anda juga bisa merestart ONT, mengubah
+WiFi-nya, dan memasang internet PPPoE tanpa datang ke lokasi.
 
 ONT **tidak harus milik pelanggan PPPoE**. ONT di kantor atau untuk hotspot bisa dipantau dan diatur dengan
 cara yang sama. Menu **ACS → OLT** masih disiapkan.
@@ -18,7 +18,7 @@ pelanggan tidak terpengaruh.
 **Yang dibutuhkan:**
 
 - Paket langganan yang memuat **Remote ONT (ACS)**. Cek di **Pengaturan → Langganan**.
-- ONT yang mendukung TR-069. Lihat [ONT yang didukung](#ont-yang-didukung).
+- ONT yang mendukung TR-069. Lihat [Daftar Perangkat yang Didukung](/panduan/acs/perangkat-didukung).
 - Supaya pelanggannya dikenali otomatis, ONT memakai mode **router** (PPPoE di ONT). ONT lain tampil sebagai
   [tanpa pelanggan](#ont-tanpa-pelanggan) dan bisa dihubungkan manual.
 
@@ -128,21 +128,26 @@ lagi, lalu Anda bisa mengulang dari awal.
 
 ## ONT yang Didukung
 
-| Merek | Model |
-|---|---|
-| **Huawei** | EG8145V5, HG8245, HG8245H, HG8245H5, HG8346R |
-| **ZTE / ZICG** | F452, F460, F670L, ZX-F609V9, ZX-F663NV3a, ZX-F663NV9 |
-| **RTEG** | NN-F663NV3a (hanya dipantau) |
+Model dari **Huawei**, **ZTE**, **ZICG**, **ZTEG**, **RTEG**, **HWTC**, dan **YEKF** sudah didukung. Yang bisa
+diatur berbeda tiap model: ada yang lengkap sampai WiFi dan PPPoE, ada yang baru bisa dipantau dan direstart.
+Tombol yang belum didukung tidak ditampilkan.
 
-Pengaturan yang tersedia bisa berbeda tiap model. Tombol yang belum didukung tidak ditampilkan. Model di
-luar daftar belum bisa diatur dari eznom, dan datanya mungkin tidak lengkap.
+Model, firmware, dan kemampuannya ada di
+[Daftar Perangkat yang Didukung](/panduan/acs/perangkat-didukung).
 
 ---
 
 ## Membaca Daftar ONT
 
-Tab **Semua** berisi ONT pelanggan router ini dan ONT tanpa pelanggan. Gunakan tab **Ada pelanggan** atau
-**Tanpa pelanggan** untuk menyaringnya. ONT milik pelanggan router lain tampil di router-nya masing-masing.
+Filter **Semua** berisi ONT pelanggan router ini dan ONT tanpa pelanggan. ONT milik pelanggan router lain tampil di
+router-nya masing-masing. Untuk menyaringnya, pilih filter:
+
+| Filter | Isinya |
+|---|---|
+| **Ada pelanggan** | ONT yang terhubung ke pelanggan PPPoE router ini |
+| **Tanpa pelanggan** | ONT yang [tidak terhubung ke pelanggan](#ont-tanpa-pelanggan) |
+| **RX Power lemah** | ONT dengan RX Power di bawah −25 dBm dalam 24 jam terakhir, diurutkan dari yang terlemah |
+| **Online** / **Offline** | ONT menurut status ACS-nya. Bisa digabung dengan filter di atas |
 
 | Kolom | Keterangan |
 |---|---|
@@ -162,14 +167,34 @@ Warna angka RX Power:
 Data diperbarui sekitar setiap **15 menit**. Tidak semua ONT melaporkan RX Power; yang tidak melaporkan
 tampil sebagai "—".
 
+Jumlah ONT dengan RX Power lemah juga muncul di kartu **Perlu Tindakan** di dashboard router. Klik barisnya untuk
+membuka daftarnya.
+
 RX Power juga bisa dilihat di [Peta Pelanggan](/panduan/pppoe/peta#warna-marker) dan
 [Peta Jaringan](/panduan/peta-jaringan#layer), untuk mencari area yang sinyalnya lemah.
+
+### Arti label
+
+| Label | Arti |
+|---|---|
+| **Hanya dipantau** | Datanya terbaca, tetapi ONT belum bisa menerima perintah dari eznom |
+| **Unsupported** | Model atau firmware-nya belum didukung. Status online tetap terpantau, tetapi RX Power tidak terbaca dan ONT belum bisa diatur |
+
+Labelnya hilang sendiri setelah modelnya didukung.
+
+### Pencocokan dengan pelanggan
+
+ONT dihubungkan ke pelanggan secara otomatis lewat **username PPPoE** di ONT. Sebagian ONT, terutama Huawei, tidak
+melaporkan username-nya. Untuk ONT seperti itu eznom memakai **IP PPPoE**: bila IP-nya pasti milik satu
+pelanggan yang sedang online, ONT langsung terhubung dan diberi keterangan **Dicocokkan lewat IP**.
+
+Kalau pelanggannya keliru, buka menu **⋯** di baris ONT → **Ganti pelanggan**.
 
 ---
 
 ## ONT Tanpa Pelanggan
 
-ONT yang tidak terhubung ke pelanggan PPPoE tetap dipantau, dan bisa direstart atau diubah WiFi-nya. Karena
+ONT yang tidak terhubung ke pelanggan PPPoE tetap dipantau dan bisa diatur seperti ONT lain. Karena
 router-nya tidak diketahui, ONT ini tampil di **semua router** Anda.
 
 ### Memberi nama
@@ -198,6 +223,23 @@ pelanggan lain. Untuk membatalkannya, buka menu **⋯** di baris ONT → **Lepas
 
 Klik nama ONT di daftar. Untuk ONT pelanggan, isi yang sama ada di detail pelanggan → tab **ONT**.
 
+### Kesehatan ONT
+
+Baris angka di bagian atas menampilkan keadaan ONT saat terakhir dibaca:
+
+| Angka | Keterangan |
+|---|---|
+| **RX Power** | Daya optik yang diterima ONT, beserta TX Power-nya |
+| **Status PON** | Sambungan ONT ke OLT: **Terhubung** atau **Terputus** |
+| **Menyala** | Sudah berapa lama ONT menyala sejak restart terakhir |
+| **Suhu** | Suhu modul optik. Kuning di atas 65 °C, merah di atas 80 °C |
+| **CPU** dan **RAM** | Hanya ada di ONT Huawei |
+
+Angka yang tidak dilaporkan ONT tidak ditampilkan. Kalau ONT sedang offline, angkanya dipudarkan karena berasal
+dari pembacaan terakhir.
+
+### Restart dan WiFi
+
 | Perintah | Dampak |
 |---|---|
 | **Restart ONT** | Internet dan WiFi putus sekitar 1–2 menit |
@@ -207,6 +249,50 @@ Klik nama ONT di daftar. Untuk ONT pelanggan, isi yang sama ada di detail pelang
 
 Ubah WiFi hanya atas permintaan pelanggan atau pemakainya.
 
+::: info Password WiFi tidak disimpan
+eznom tidak menyimpan dan tidak bisa menampilkan password WiFi pelanggan, baik yang lama maupun yang baru.
+Catat atau sampaikan password baru sebelum menutup dialog.
+:::
+
+### Koneksi WAN
+
+Kartu **Koneksi WAN** menampilkan koneksi yang terpasang di ONT: status, VLAN, IP, serta port LAN dan WiFi yang
+memakainya. Sebagian ONT ZTE tidak melaporkan VLAN dan port.
+
+**Pasang internet** membuat koneksi PPPoE di ONT yang belum punya internet:
+
+1. Klik **Pasang internet**.
+2. Kalau ONT belum terhubung ke pelanggan, pilih pelanggannya. Cocokkan nomor seri di dialog dengan stiker di
+   ONT.
+3. Isi **VLAN internet**, yaitu VLAN layanan PPPoE di OLT dan MikroTik, bukan VLAN jalur ACS.
+4. Biarkan port LAN dan WiFi **Tidak diikat**, kecuali internet hanya untuk port atau WiFi tertentu.
+5. Klik **Pasang**. Koneksi lain di ONT tidak diubah. Kalau internet gagal tersambung, koneksi baru itu dihapus
+   lagi otomatis.
+
+**Ganti login** mengganti username dan password PPPoE di ONT, misalnya saat ONT pindah ke pelanggan lain. Login
+baru dipakai saat ONT menyambung ulang, jadi **restart ONT** sesudahnya untuk memastikan MikroTik menerimanya.
+
+Keduanya memakai username dan password pelanggan yang tersimpan di eznom, jadi tidak perlu diketik ulang.
+
+::: warning Pastikan data pelanggannya benar
+Kalau MikroTik menolak login baru, internet pelanggan putus, dan password lama tidak bisa dikembalikan dari
+eznom. Periksa username dan password di data pelanggan sebelum mengklik **Ganti login**.
+:::
+
+Tombolnya hanya tampil bila modelnya mendukung dan koneksi ACS di ONT terpisah dari internet. Lihat
+[Jalur ACS Terpisah](#jalur-acs-terpisah).
+
+### Halaman web ONT
+
+Saat pelanggan online, klik **Remote Modem** untuk membuka halaman web ONT dari jarak jauh. Cara pakainya ada di
+[Remote Perangkat](/panduan/remote-perangkat#remote-modem-pelanggan-pppoe).
+
+Sebagian ONT Huawei menutup halaman web-nya dari sisi WAN. Aksesnya dibuka otomatis setelah ONT tersambung ke
+ACS, dan statusnya tampil di baris **Akses web dari WAN**: **Terbuka** atau **Tertutup**. Kalau browser
+menampilkan `ERR_CONNECTION_REFUSED`, buka Remote Modem dengan `https`.
+
+### Hasil perintah
+
 **Berapa lama sampai berhasil?** Biasanya beberapa menit. Kalau ONT tidak bisa dihubungi langsung,
 perintah menunggu laporan ONT berikutnya, sekitar 10–15 menit. ONT ZTE lebih lambat. Tombol perintah
 dikunci sampai perintah sebelumnya selesai.
@@ -214,17 +300,12 @@ dikunci sampai perintah sebelumnya selesai.
 | Hasil | Arti |
 |---|---|
 | **Berhasil** | Perubahan sudah dipastikan di ONT |
-| **Terkirim** | Password WiFi sudah dipasang, tetapi password tidak bisa dibaca kembali dari ONT. Minta pelanggan mencoba menyambung |
+| **Terkirim** | Password sudah dikirim, tetapi tidak bisa dibaca kembali dari ONT. Untuk WiFi, minta pelanggan mencoba menyambung. Untuk login PPPoE, restart ONT lalu cek pelanggannya online lagi |
 | **Perlu dicek** | Perintah mungkin sudah sampai, tetapi hasilnya belum terbaca. Cek ke pelanggan sebelum mengulang |
 | **Ditolak** | Tidak ada yang berubah di ONT. Alasannya tertulis di layar |
 | **Gagal** | ONT tidak menerima perubahan. Cek keadaan ONT sebelum mengulang |
 
 Perintah 30 hari terakhir beserta pengirimnya ada di **Riwayat perintah ONT**.
-
-::: info Password WiFi tidak disimpan
-eznom tidak menyimpan dan tidak bisa menampilkan password WiFi pelanggan, baik yang lama maupun yang baru.
-Catat atau sampaikan password baru sebelum menutup dialog.
-:::
 
 ### Riwayat RX Power
 
@@ -239,7 +320,7 @@ setengah atau kurang. Periksa konektor, tekukan kabel, dan sambungan ke pelangga
 Jumlah ONT yang bisa diatur mengikuti paket dan dihitung dari semua router Anda. Pemakaiannya tampil di
 kotak **Batas ONT paket**, dan batas tiap paket tertulis di **Pengaturan → Langganan**.
 
-- ONT di atas batas **tetap terpantau**, tetapi tidak bisa direstart atau diubah WiFi-nya. Yang terkunci
+- ONT di atas batas **tetap terpantau**, tetapi tidak bisa diatur dari eznom. Yang terkunci
   adalah ONT terbaru.
 - ONT yang offline lebih dari **30 hari** tidak dihitung, jadi ONT yang sudah diganti membebaskan
   jatahnya sendiri.
@@ -254,7 +335,7 @@ Diatur lewat modul **ACS — ONT** di [Sub-Pengguna](/panduan/pengaturan#sub-pen
 | Izin | Yang bisa dilakukan |
 |---|---|
 | **Lihat** | Melihat daftar ONT, RX Power, dan riwayat perintah |
-| **Edit** | Restart ONT, mengubah WiFi, menghubungkan ONT ke pelanggan, dan memasang atau menghapus Jalur ACS |
+| **Edit** | Restart ONT, mengubah WiFi, memasang internet, mengganti login PPPoE, menghubungkan ONT ke pelanggan, dan memasang atau menghapus Jalur ACS |
 
 Role **Teknisi** mendapat keduanya. Mengaktifkan ACS dan menampilkan password ACS tetap khusus pemilik
 akun.
@@ -265,7 +346,7 @@ akun.
 
 **ONT sudah diisi alamat ACS, tapi tidak muncul.**
 Tunggu 20 menit, lalu periksa: ONT sudah tersambung internet, ACS URL disalin utuh termasuk `https://`,
-username dan password tepat, dan Periodic Inform menyala. Cek juga tab **Tanpa pelanggan**, karena ONT bisa
+username dan password tepat, dan Periodic Inform menyala. Cek juga filter **Tanpa pelanggan**, karena ONT bisa
 saja sudah melapor tetapi belum dikenali pelanggannya.
 
 **Apakah internet pelanggan terganggu saat ONT disambungkan?**
@@ -282,8 +363,14 @@ tabel VLAN bridge. Hubungi kami lewat Bantuan, atau pakai jalur PPPoE.
 
 **ONT pelanggan diganti. Apa yang harus dilakukan?**
 Isi alamat ACS yang sama di ONT baru dan pakai username PPPoE pelanggan itu. Kalau ONT lama dulu
-dihubungkan manual, hubungkan ONT baru dari tab **Tanpa pelanggan**. Riwayat RX Power mulai dari awal karena
+dihubungkan manual, hubungkan ONT baru dari filter **Tanpa pelanggan**. Riwayat RX Power mulai dari awal karena
 mengikuti ONT, bukan pelanggan.
+
+**Tombol Restart, Pasang internet, atau Ganti login tidak ada.**
+Cek kemampuan modelnya di [Daftar Perangkat yang Didukung](/panduan/acs/perangkat-didukung). Kalau modelnya
+mendukung, periksa apakah ONT di atas [batas paket](#batas-ont-per-paket) dan apakah Anda punya izin **Edit**.
+**Pasang internet** tidak tampil bila ONT sudah punya koneksi internet, dan **Ganti login** tidak tampil bila
+internet dan ACS memakai koneksi yang sama.
 
 **Tombol ganti password WiFi tidak ada.**
 Model ONT atau mode keamanan WiFi itu belum didukung. Gunakan
