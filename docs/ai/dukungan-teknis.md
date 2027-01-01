@@ -244,7 +244,7 @@ menghubungi tim kecuali pembayaran sudah dilakukan tapi langganan belum aktif (e
 | Backup konfigurasi router | setiap hari 02:00; disimpan 7 terbaru + 1/minggu selama 4 minggu + 1/bulan selama 6 bulan |
 | Akses Winbox dari halaman Akses Jarak Jauh | paling lama 24 jam untuk "semua IP"; "Selalu terbuka" hanya untuk IP tertentu |
 | Pembaruan data ONT (ACS) | sekitar setiap 15 menit; ONT baru muncul dalam ±20 menit |
-| Batas ONT | mengikuti paket, dihitung per akun; ONT yang tidak melapor 30 hari tidak dihitung |
+| Batas ONT | mengikuti paket, dihitung per akun; ONT yang offline lebih dari 30 hari tidak dihitung |
 | Sesi Remote Modem mode VPN Tunnel | satu sesi bersamaan per router |
 | Router putus sebelum dikabari | putus < 2 menit yang pulih sendiri tidak dikabarkan |
 | Data router setelah langganan habis | dihapus 90 hari setelah berakhir (3 email peringatan dulu) |

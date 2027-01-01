@@ -147,7 +147,7 @@ Tab **Semua** berisi ONT pelanggan router ini dan ONT tanpa pelanggan. Gunakan t
 | Kolom | Keterangan |
 |---|---|
 | **Pelanggan** | Pelanggan PPPoE yang memakai ONT itu, atau **Tanpa pelanggan** |
-| **Status ACS** | **Melapor** bila laporan terakhir dalam 15 menit. **Tidak melapor** bila lebih lama: ONT mati, internetnya putus, atau alamat ACS-nya berubah |
+| **Status ACS** | **Online** bila laporan terakhir ONT ke ACS dalam 15 menit. **Offline** bila lebih lama: ONT mati, internetnya putus, atau alamat ACS-nya berubah |
 | **RX Power** | Daya optik yang diterima ONT (RX), dalam dBm. Makin negatif, makin lemah. Sering disebut redaman, padahal redaman adalah rugi daya di jalurnya |
 | **IP PPPoE** dan **Firmware** | Sesuai laporan ONT |
 
@@ -241,7 +241,7 @@ kotak **Batas ONT paket**, dan batas tiap paket tertulis di **Pengaturan → Lan
 
 - ONT di atas batas **tetap terpantau**, tetapi tidak bisa direstart atau diubah WiFi-nya. Yang terkunci
   adalah ONT terbaru.
-- ONT yang tidak melapor selama **30 hari** tidak dihitung, jadi ONT yang sudah diganti membebaskan
+- ONT yang offline lebih dari **30 hari** tidak dihitung, jadi ONT yang sudah diganti membebaskan
   jatahnya sendiri.
 - Naik paket langsung membuka kuncinya.
 
