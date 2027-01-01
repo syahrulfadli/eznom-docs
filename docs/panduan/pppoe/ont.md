@@ -1,8 +1,11 @@
-# Perangkat ONT (ACS)
+# ONT (ACS)
 
-Halaman **Perangkat ONT** menampilkan ONT di rumah pelanggan langsung dari eznom: apakah ONT masih
-melapor, berapa redamannya, dan firmware apa yang dipakai. Untuk model yang didukung, Anda juga bisa
-merestart ONT dan mengubah WiFi pelanggan tanpa datang ke lokasi.
+Menu **ACS → ONT** menampilkan ONT langsung dari eznom: apakah ONT masih melapor, berapa redamannya, dan
+firmware apa yang dipakai. Untuk model yang didukung, Anda juga bisa merestart ONT dan mengubah WiFi-nya
+tanpa datang ke lokasi.
+
+ONT **tidak harus milik pelanggan PPPoE**. ONT di kantor atau untuk hotspot bisa dipantau dan diatur dengan
+cara yang sama. Menu **ACS → OLT** masih disiapkan.
 
 ONT terhubung lewat **ACS**, server yang menerima laporan ONT dengan protokol **TR-069**. Anda cukup
 mengisi alamat ACS di ONT satu kali. Setelah itu ONT melapor sendiri secara berkala.
@@ -16,8 +19,8 @@ pelanggan tidak terpengaruh.
 
 - Paket langganan yang memuat **Remote ONT (ACS)**. Cek di **Pengaturan → Langganan**.
 - ONT yang mendukung TR-069. Lihat [ONT yang didukung](#ont-yang-didukung).
-- ONT mode **router** (PPPoE di ONT), supaya pelanggannya dikenali otomatis. ONT mode bridge bisa
-  [dihubungkan manual](#ont-yang-belum-cocok).
+- Supaya pelanggannya dikenali otomatis, ONT memakai mode **router** (PPPoE di ONT). ONT lain tampil sebagai
+  [tanpa pelanggan](#ont-tanpa-pelanggan) dan bisa dihubungkan manual.
 
 ---
 
@@ -26,7 +29,7 @@ pelanggan tidak terpengaruh.
 Cukup sekali untuk seluruh akun, dan berlaku untuk semua router Anda. Hanya **pemilik akun** yang bisa
 mengaktifkannya.
 
-1. Buka router → **PPPoE → Perangkat ONT**.
+1. Buka router → **ACS → ONT**.
 2. Klik **Aktifkan ACS**.
 3. Tunggu sampai selesai. Halaman boleh ditutup; Anda menerima email begitu ACS siap.
 
@@ -41,7 +44,7 @@ mengaktifkannya.
 
 ## Menyambungkan ONT
 
-Setelah ACS aktif, klik **Sambungkan ONT** di halaman Perangkat ONT. Dialognya menampilkan **ACS URL**,
+Setelah ACS aktif, klik **Sambungkan ONT** di halaman ONT. Dialognya menampilkan **ACS URL**,
 **Username**, dan **Password**. Ketiganya sama untuk semua ONT di semua router Anda.
 
 Password disembunyikan. Klik **Tampilkan**, lalu konfirmasi dengan password akun eznom atau akun Google
@@ -62,8 +65,8 @@ tercatat di [Log Audit](/panduan/pengaturan#log-audit) dan pemilik menerima emai
 3. Nyalakan laporan berkala (**Periodic Inform**) dengan jarak sesuai angka di dialog.
 4. Biarkan bagian **Connection Request** apa adanya, lalu simpan.
 
-ONT muncul di halaman Perangkat ONT dalam sekitar **20 menit**. Supaya langsung cocok dengan
-pelanggannya, username PPPoE di ONT harus sama dengan username di data pelanggan eznom.
+ONT muncul di halaman ONT dalam sekitar **20 menit**. Supaya ONT pelanggan langsung terhubung ke
+datanya, username PPPoE di ONT harus sama dengan username di data pelanggan eznom.
 
 ::: tip Coba satu ONT dulu
 Sambungkan satu ONT sampai muncul di daftar, baru lanjut ke ONT lain. Kalau ada isian yang keliru,
@@ -91,7 +94,7 @@ diisolir. Pasang jalur terpisah bila ONT harus tetap terpantau saat **PPPoE belu
 
 ### Memasang di MikroTik
 
-1. Di halaman Perangkat ONT, pilih **Jalur terpisah**, atau klik **Jalur ACS** bila sudah ada ONT.
+1. Di halaman ONT, pilih **Jalur terpisah**, atau klik **Jalur ACS** bila sudah ada ONT.
 2. Pilih **Interface ke OLT**. Eznom mengisinya dari interface PPPoE server; ganti bila OLT ada di
    interface lain.
 3. Isi **Nomor VLAN** yang belum dipakai, misalnya 200. Jangan pakai VLAN internet pelanggan.
@@ -138,10 +141,12 @@ luar daftar belum bisa diatur dari eznom, dan datanya mungkin tidak lengkap.
 
 ## Membaca Daftar ONT
 
-Tab **Pelanggan router ini** berisi ONT yang sudah dikenali pelanggannya.
+Tab **Semua** berisi ONT pelanggan router ini dan ONT tanpa pelanggan. Gunakan tab **Ada pelanggan** atau
+**Tanpa pelanggan** untuk menyaringnya. ONT milik pelanggan router lain tampil di router-nya masing-masing.
 
 | Kolom | Keterangan |
 |---|---|
+| **Pelanggan** | Pelanggan PPPoE yang memakai ONT itu, atau **Tanpa pelanggan** |
 | **Status ACS** | **Melapor** bila laporan terakhir dalam 15 menit. **Tidak melapor** bila lebih lama: ONT mati, internetnya putus, atau alamat ACS-nya berubah |
 | **Redaman** | Daya optik yang diterima ONT (RX). Makin negatif, makin lemah |
 | **IP PPPoE** dan **Firmware** | Sesuai laporan ONT |
@@ -162,35 +167,37 @@ Redaman juga bisa dilihat di [Peta Pelanggan](/panduan/pppoe/peta#warna-marker) 
 
 ---
 
-## ONT yang Belum Cocok
+## ONT Tanpa Pelanggan
 
-Tab **Belum cocok** berisi ONT yang sudah melapor tetapi belum diketahui pelanggannya. Alasannya tertulis
-di tiap baris, biasanya karena ONT mode bridge atau username PPPoE-nya berbeda dari data pelanggan.
-Daftar ini sama di semua router Anda.
+ONT yang tidak terhubung ke pelanggan PPPoE tetap dipantau, dan bisa direstart atau diubah WiFi-nya. Karena
+router-nya tidak diketahui, ONT ini tampil di **semua router** Anda.
 
-1. Klik **Hubungkan** di baris ONT.
+Kalau ONT itu sebenarnya milik pelanggan, biasanya ONT-nya mode bridge atau username PPPoE-nya berbeda dari
+data pelanggan. Alasannya tertulis di ikon **ⓘ** di sebelah **Tanpa pelanggan**. Untuk menghubungkannya:
+
+1. Buka menu **⋯** di baris ONT → **Hubungkan ke pelanggan**.
 2. Cocokkan nomor seri di dialog dengan **stiker di ONT** pelanggan.
 3. Pilih pelanggannya, lalu klik **Hubungkan**.
 
 ::: warning Pastikan nomor serinya benar
-Restart dan perubahan WiFi dikirim ke ONT yang dihubungkan. Salah memilih berarti mengubah ONT milik
+Restart dan perubahan WiFi dari detail pelanggan dikirim ke ONT yang dihubungkan. Salah memilih berarti mengubah ONT milik
 pelanggan lain. Untuk membatalkannya, buka menu **⋯** di baris ONT → **Lepas dari pelanggan**.
 :::
 
 ---
 
-## Mengatur ONT Pelanggan
+## Mengatur ONT
 
-Klik nama pelanggan di daftar ONT, atau buka detail pelanggan → tab **ONT**.
+Klik nama ONT di daftar. Untuk ONT pelanggan, isi yang sama ada di detail pelanggan → tab **ONT**.
 
-| Perintah | Dampak ke pelanggan |
+| Perintah | Dampak |
 |---|---|
 | **Restart ONT** | Internet dan WiFi putus sekitar 1–2 menit |
 | **Ganti nama** WiFi | Perangkat terputus dan harus menyambung ke nama baru |
 | **Ganti password** WiFi | Semua perangkat harus menyambung ulang dengan password baru |
 | **Matikan** / **Nyalakan** WiFi | WiFi mati sampai dinyalakan lagi. Internet lewat kabel LAN tetap jalan |
 
-Ubah WiFi hanya atas permintaan pelanggan.
+Ubah WiFi hanya atas permintaan pelanggan atau pemakainya.
 
 **Berapa lama sampai berhasil?** Biasanya beberapa menit. Kalau ONT tidak bisa dihubungi langsung,
 perintah menunggu laporan ONT berikutnya, sekitar 10–15 menit. ONT ZTE lebih lambat. Tombol perintah
@@ -234,7 +241,7 @@ kotak **Batas ONT paket**, dan batas tiap paket tertulis di **Pengaturan → Lan
 
 ## Izin Sub-Pengguna
 
-Diatur lewat modul **ACS — Perangkat ONT** di [Sub-Pengguna](/panduan/pengaturan#sub-pengguna):
+Diatur lewat modul **ACS — ONT** di [Sub-Pengguna](/panduan/pengaturan#sub-pengguna):
 
 | Izin | Yang bisa dilakukan |
 |---|---|
@@ -250,7 +257,7 @@ akun.
 
 **ONT sudah diisi alamat ACS, tapi tidak muncul.**
 Tunggu 20 menit, lalu periksa: ONT sudah tersambung internet, ACS URL disalin utuh termasuk `https://`,
-username dan password tepat, dan Periodic Inform menyala. Cek juga tab **Belum cocok**, karena ONT bisa
+username dan password tepat, dan Periodic Inform menyala. Cek juga tab **Tanpa pelanggan**, karena ONT bisa
 saja sudah melapor tetapi belum dikenali pelanggannya.
 
 **Apakah internet pelanggan terganggu saat ONT disambungkan?**
@@ -267,7 +274,7 @@ tabel VLAN bridge. Hubungi kami lewat Bantuan, atau pakai jalur PPPoE.
 
 **ONT pelanggan diganti. Apa yang harus dilakukan?**
 Isi alamat ACS yang sama di ONT baru dan pakai username PPPoE pelanggan itu. Kalau ONT lama dulu
-dihubungkan manual, hubungkan ONT baru dari tab **Belum cocok**. Riwayat redaman mulai dari awal karena
+dihubungkan manual, hubungkan ONT baru dari tab **Tanpa pelanggan**. Riwayat redaman mulai dari awal karena
 mengikuti ONT, bukan pelanggan.
 
 **Tombol ganti password WiFi tidak ada.**
