@@ -837,6 +837,15 @@ Fitur berstatus **alpha**, hanya untuk paket yang memuat **Remote ONT (ACS)**.
   username/password ACS, dan Periodic Inform. Cek juga tab **Belum cocok**.
 - **ONT ada di tab Belum cocok**: ONT mode bridge atau username PPPoE-nya berbeda dari data pelanggan.
   Klik **Hubungkan**, cocokkan nomor seri dengan stiker ONT.
+- **Jalur ACS terpisah** (opsional): dipakai bila ONT harus tetap melapor walau PPPoE belum dibuat atau
+  mati. Eznom memasang VLAN, DHCP, NAT, dan firewall di MikroTik lewat tombol **Jalur ACS**, dengan alokasi
+  IP kosong yang dipilih otomatis. VLAN di OLT dan WAN TR069 (DHCP) di ONT tetap diatur operator. Tidak
+  wajib untuk pelanggan yang diisolir: ONT lewat PPPoE tetap bisa melapor.
+- **Jalur ACS gagal dipasang**: baca pesannya. VLAN sudah dipakai → pilih nomor lain. Router terputus →
+  periksa VPN router, lalu ulangi; sisa pemasangan dibersihkan otomatis. Bridge memakai VLAN filtering →
+  belum bisa otomatis, eskalasi atau pakai jalur PPPoE.
+- **Jalur terpasang, tapi ONT tidak dapat IP**: VLAN belum diteruskan di OLT, atau VLAN/tipe WAN di ONT
+  keliru (harus TR069, DHCP, VLAN yang sama).
 - **Tombol restart/WiFi tidak ada atau terkunci**: model belum didukung, masih ada perintah yang
   berjalan, ONT di atas batas paket, atau sub-pengguna tidak punya izin **Edit**.
 - **"Password WiFi terkirim"** bukan gagal: password tidak bisa dibaca kembali dari ONT, jadi minta

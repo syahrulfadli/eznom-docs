@@ -77,6 +77,52 @@ bisa membuka halaman TR-069.
 
 ---
 
+## Jalur ACS Terpisah
+
+Opsional. ONT yang internetnya lewat PPPoE sudah bisa melapor tanpa jalur ini, termasuk saat pelanggannya
+diisolir. Pasang jalur terpisah bila ONT harus tetap terpantau saat **PPPoE belum dibuat atau mati**.
+
+| | Internet pelanggan (PPPoE) | Jalur terpisah |
+|---|---|---|
+| Pengaturan MikroTik | Tidak ada | Dipasang eznom |
+| Pengaturan OLT | Tidak ada | Teruskan satu VLAN sampai ke ONT |
+| Pengaturan ONT | Isi data ACS | Tambah WAN TR069, lalu isi data ACS |
+| PPPoE mati atau belum dibuat | ONT tidak melapor | ONT tetap melapor |
+
+### Memasang di MikroTik
+
+1. Di halaman Perangkat ONT, pilih **Jalur terpisah**, atau klik **Jalur ACS** bila sudah ada ONT.
+2. Pilih **Interface ke OLT**. Eznom mengisinya dari interface PPPoE server; ganti bila OLT ada di
+   interface lain.
+3. Isi **Nomor VLAN** yang belum dipakai, misalnya 200. Jangan pakai VLAN internet pelanggan.
+4. Klik **Periksa router**. Eznom mengecek bentrok dan memilih alokasi IP yang masih kosong di router itu.
+5. Tinjau yang akan ditambahkan, lalu klik **Pasang di router**.
+
+Yang dipasang: VLAN, DHCP server, NAT, dan firewall. ONT di jalur ini hanya bisa mencapai server ACS, DNS,
+dan jam (NTP), jadi tidak bisa dipakai untuk internetan gratis. Aturan yang sudah ada di MikroTik tidak
+diubah.
+
+### Melanjutkan di OLT dan ONT
+
+1. Di **OLT**, teruskan VLAN yang sama dari port ke MikroTik sampai ke ONT. VLAN internet jangan diubah.
+2. Di **ONT**, tambah WAN baru: layanan **TR069**, tipe **DHCP**, dengan VLAN itu. WAN internet jangan
+   dihapus.
+3. Isi data ACS seperti di [Menyambungkan ONT](#menyambungkan-ont).
+
+Coba satu ONT dulu sampai muncul di daftar.
+
+### Menghapus jalur
+
+Klik **Jalur ACS → Hapus jalur**. Hanya yang dipasang eznom yang dihapus. ONT yang memakai jalur itu
+berhenti melapor sampai diarahkan ke PPPoE; internet pelanggan tidak terpengaruh.
+
+::: info Kalau router terputus di tengah pemasangan
+Jalur yang belum selesai tidak berpengaruh ke jaringan. Sisanya dihapus otomatis begitu router tersambung
+lagi, lalu Anda bisa mengulang dari awal.
+:::
+
+---
+
 ## ONT yang Didukung
 
 | Merek | Model |
@@ -193,7 +239,7 @@ Diatur lewat modul **ACS — Perangkat ONT** di [Sub-Pengguna](/panduan/pengatur
 | Izin | Yang bisa dilakukan |
 |---|---|
 | **Lihat** | Melihat daftar ONT, redaman, dan riwayat perintah |
-| **Edit** | Restart ONT, mengubah WiFi, dan menghubungkan ONT ke pelanggan |
+| **Edit** | Restart ONT, mengubah WiFi, menghubungkan ONT ke pelanggan, dan memasang atau menghapus Jalur ACS |
 
 Role **Teknisi** mendapat keduanya. Mengaktifkan ACS dan menampilkan password ACS tetap khusus pemilik
 akun.
@@ -214,6 +260,10 @@ internet pelanggan tetap jalan.
 **Apakah ONT pelanggan yang diisolir masih terpantau?**
 Ya. ONT tetap bisa melapor ke ACS selama diisolir, sedangkan internet pelanggan tetap tertutup seperti
 biasa.
+
+**Jalur ACS ditolak karena VLAN filtering.**
+Bridge yang memakai VLAN filtering belum bisa dipasangi otomatis, karena VLAN-nya harus didaftarkan di
+tabel VLAN bridge. Hubungi kami lewat Bantuan, atau pakai jalur PPPoE.
 
 **ONT pelanggan diganti. Apa yang harus dilakukan?**
 Isi alamat ACS yang sama di ONT baru dan pakai username PPPoE pelanggan itu. Kalau ONT lama dulu
