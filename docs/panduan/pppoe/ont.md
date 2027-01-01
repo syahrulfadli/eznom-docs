@@ -147,7 +147,9 @@ router-nya masing-masing. Untuk menyaringnya, pilih filter:
 | **Ada pelanggan** | ONT yang terhubung ke pelanggan PPPoE router ini |
 | **Tanpa pelanggan** | ONT yang [tidak terhubung ke pelanggan](#ont-tanpa-pelanggan) |
 | **RX Power lemah** | ONT dengan RX Power di bawah −25 dBm dalam 24 jam terakhir, diurutkan dari yang terlemah |
-| **Online** / **Offline** | ONT menurut status ACS-nya. Bisa digabung dengan filter di atas |
+
+Tombol **Filter** menyaring lebih lanjut menurut **Status ACS** (Online atau Offline) dan **Merek ONT**, dan bisa
+digabung dengan filter di atas. Untuk cara cepat, klik kotak **Online** atau **Offline** di atas daftar.
 
 | Kolom | Keterangan |
 |---|---|
