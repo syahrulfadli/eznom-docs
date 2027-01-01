@@ -217,7 +217,7 @@ menghubungi tim kecuali pembayaran sudah dilakukan tapi langganan belum aktif (e
 | **Portal Reseller** | Portal tempat reseller top up saldo dan membeli voucher sendiri, di `…/reseller/{id-router}/login`. |
 | **Sub-pengguna** | Staf dengan login sendiri dan izin per modul (Lihat/Tambah/Edit/Hapus). |
 | **Akses Jarak Jauh** | Halaman untuk membuka/menutup port **Winbox** router di server VPN eznom. |
-| **ACS / ONT** | Server yang menerima laporan ONT pelanggan lewat TR-069. Dari halaman **ACS → ONT** operator memantau redaman, merestart ONT, dan mengubah WiFi. |
+| **ACS / ONT** | Server yang menerima laporan ONT pelanggan lewat TR-069. Dari halaman **ACS → ONT** operator memantau daya terima, merestart ONT, dan mengubah WiFi. |
 | **Remote Perangkat / Remote Modem** | Membuka web interface modem/perangkat di jaringan pelanggan dari panel. |
 
 ---
@@ -895,7 +895,7 @@ alternatif yang ada (bila ada), dan tawarkan untuk mencatatnya sebagai permintaa
 | Reseller & persetujuan top up | Router → **Hotspot → Reseller / Top Up Reseller** |
 | Buka port Winbox | Router → **Akses Jarak Jauh** |
 | Remote modem/perangkat | Router → **Remote Perangkat**, atau menu ⋯ pelanggan → **Remote Modem** |
-| Pantau redaman, restart, atau ganti WiFi ONT pelanggan | Router → **ACS → ONT** |
+| Pantau daya terima (sering disebut redaman), restart, atau ganti WiFi ONT pelanggan | Router → **ACS → ONT** |
 | Riwayat pesan ke pelanggan | Router → **Log Notifikasi**, atau detail pelanggan → tab Notifikasi |
 | Hubungkan nomor WA, jadwal pengingat, SMTP | **Pengaturan → Notifikasi** |
 | Payment gateway / rekening transfer | **Pengaturan → Pembayaran** |

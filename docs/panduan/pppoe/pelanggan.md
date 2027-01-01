@@ -319,7 +319,7 @@ Username, password, profil layanan, IP PPPoE, uptime sesi, dan status sinkronisa
 Grafik kecepatan download/upload real-time dari sisi pelanggan (diperbarui setiap 5 detik). Memerlukan koneksi VPN router aktif.
 
 ### Tab ONT
-Status, redaman, dan WiFi ONT pelanggan, beserta tombol restart dan ganti WiFi. Tampil bila paket Anda
+Status, daya terima, dan WiFi ONT pelanggan, beserta tombol restart dan ganti WiFi. Tampil bila paket Anda
 memuat ACS. Lihat [ONT (ACS)](/panduan/pppoe/ont#mengatur-ont).
 
 ### Tab Lokasi

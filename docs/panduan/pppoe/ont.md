@@ -1,6 +1,6 @@
 # ONT (ACS)
 
-Menu **ACS → ONT** menampilkan ONT langsung dari eznom: apakah ONT masih melapor, berapa redamannya, dan
+Menu **ACS → ONT** menampilkan ONT langsung dari eznom: apakah ONT masih melapor, berapa daya terimanya, dan
 firmware apa yang dipakai. Untuk model yang didukung, Anda juga bisa merestart ONT dan mengubah WiFi-nya
 tanpa datang ke lokasi.
 
@@ -148,10 +148,10 @@ Tab **Semua** berisi ONT pelanggan router ini dan ONT tanpa pelanggan. Gunakan t
 |---|---|
 | **Pelanggan** | Pelanggan PPPoE yang memakai ONT itu, atau **Tanpa pelanggan** |
 | **Status ACS** | **Melapor** bila laporan terakhir dalam 15 menit. **Tidak melapor** bila lebih lama: ONT mati, internetnya putus, atau alamat ACS-nya berubah |
-| **Redaman** | Daya optik yang diterima ONT (RX). Makin negatif, makin lemah |
+| **Daya terima** | Daya optik yang diterima ONT (RX), dalam dBm. Makin negatif, makin lemah. Sering disebut redaman, padahal redaman adalah rugi daya di jalurnya |
 | **IP PPPoE** dan **Firmware** | Sesuai laporan ONT |
 
-Warna angka redaman:
+Warna angka daya terima:
 
 | Warna | Nilai |
 |---|---|
@@ -159,10 +159,10 @@ Warna angka redaman:
 | 🟡 Kuning | Di bawah −25 dBm |
 | 🔴 Merah | Di bawah −27 dBm |
 
-Data diperbarui sekitar setiap **15 menit**. Tidak semua ONT melaporkan redaman; yang tidak melaporkan
+Data diperbarui sekitar setiap **15 menit**. Tidak semua ONT melaporkan daya terima; yang tidak melaporkan
 tampil sebagai "—".
 
-Redaman juga bisa dilihat di [Peta Pelanggan](/panduan/pppoe/peta#warna-marker) dan
+Daya terima juga bisa dilihat di [Peta Pelanggan](/panduan/pppoe/peta#warna-marker) dan
 [Peta Jaringan](/panduan/peta-jaringan#layer), untuk mencari area yang sinyalnya lemah.
 
 ---
@@ -226,10 +226,10 @@ eznom tidak menyimpan dan tidak bisa menampilkan password WiFi pelanggan, baik y
 Catat atau sampaikan password baru sebelum menutup dialog.
 :::
 
-### Riwayat redaman
+### Riwayat daya terima
 
-Kartu **Riwayat redaman** menampilkan nilai terburuk tiap hari selama 30 hari terakhir. Label
-**Memburuk** muncul bila redaman melemah **3 dB atau lebih**, artinya daya yang diterima ONT tinggal
+Kartu **Riwayat daya terima** menampilkan nilai terburuk tiap hari selama 30 hari terakhir. Label
+**Memburuk** muncul bila daya terima melemah **3 dB atau lebih**, artinya daya yang diterima ONT tinggal
 setengah atau kurang. Periksa konektor, tekukan kabel, dan sambungan ke pelanggan itu.
 
 ---
@@ -253,7 +253,7 @@ Diatur lewat modul **ACS — ONT** di [Sub-Pengguna](/panduan/pengaturan#sub-pen
 
 | Izin | Yang bisa dilakukan |
 |---|---|
-| **Lihat** | Melihat daftar ONT, redaman, dan riwayat perintah |
+| **Lihat** | Melihat daftar ONT, daya terima, dan riwayat perintah |
 | **Edit** | Restart ONT, mengubah WiFi, menghubungkan ONT ke pelanggan, dan memasang atau menghapus Jalur ACS |
 
 Role **Teknisi** mendapat keduanya. Mengaktifkan ACS dan menampilkan password ACS tetap khusus pemilik
@@ -282,7 +282,7 @@ tabel VLAN bridge. Hubungi kami lewat Bantuan, atau pakai jalur PPPoE.
 
 **ONT pelanggan diganti. Apa yang harus dilakukan?**
 Isi alamat ACS yang sama di ONT baru dan pakai username PPPoE pelanggan itu. Kalau ONT lama dulu
-dihubungkan manual, hubungkan ONT baru dari tab **Tanpa pelanggan**. Riwayat redaman mulai dari awal karena
+dihubungkan manual, hubungkan ONT baru dari tab **Tanpa pelanggan**. Riwayat daya terima mulai dari awal karena
 mengikuti ONT, bukan pelanggan.
 
 **Tombol ganti password WiFi tidak ada.**

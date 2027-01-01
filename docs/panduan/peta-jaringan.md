@@ -182,7 +182,7 @@ Titik pelanggan dibaca **langsung dari data PPPoE**, bukan disalin. Artinya:
 - Warna titiknya mengikuti status pelanggan saat itu (online, offline, isolir)
 - Memperbaiki koordinat pelanggan di halaman Pelanggan otomatis memindahkan titiknya di peta ini
 - Bila ONT pelanggan sudah [tersambung ke ACS](/panduan/pppoe/ont), titiknya bisa diwarnai menurut
-  **Redaman** dari panel **Layer**. Klik ODP untuk melihat berapa pelanggannya yang redamannya lemah
+  **Daya terima** dari panel **Layer**. Klik ODP untuk melihat berapa pelanggannya yang daya terimanya lemah
 
 ---
 
