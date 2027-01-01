@@ -1,6 +1,6 @@
 # ONT (ACS)
 
-Menu **ACS → ONT** di grup **Manajemen** menampilkan ONT langsung dari eznom: apakah ONT online, berapa RX
+Menu **ACS → ONT** di bawah **Remote Perangkat** menampilkan ONT langsung dari eznom: apakah ONT online, berapa RX
 Power-nya, dan firmware apa yang dipakai. Untuk model yang didukung, Anda juga bisa merestart ONT, mengubah
 WiFi-nya, dan memasang internet PPPoE tanpa datang ke lokasi.
 
