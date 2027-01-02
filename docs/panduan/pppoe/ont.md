@@ -5,7 +5,7 @@ Power-nya, dan firmware apa yang dipakai. Untuk model yang didukung, Anda juga b
 WiFi-nya, dan memasang internet PPPoE tanpa datang ke lokasi.
 
 ONT **tidak harus milik pelanggan PPPoE**. ONT di kantor atau untuk hotspot bisa dipantau dan diatur dengan
-cara yang sama. Menu **ACS → OLT** masih disiapkan.
+cara yang sama. Untuk memantau OLT, lihat [panduan OLT](/panduan/acs/olt).
 
 ONT terhubung lewat **ACS**, server yang menerima laporan ONT dengan protokol **TR-069**. Anda cukup
 mengisi alamat ACS di ONT satu kali. Setelah itu ONT melapor sendiri secara berkala.
@@ -333,7 +333,7 @@ kotak **Batas ONT paket**, dan batas tiap paket tertulis di **Pengaturan → Lan
 
 ## Izin Sub-Pengguna
 
-Diatur lewat modul **ACS — ONT** di [Sub-Pengguna](/panduan/pengaturan#sub-pengguna):
+Diatur lewat modul **ACS — ONT & OLT** di [Sub-Pengguna](/panduan/pengaturan#sub-pengguna):
 
 | Izin | Yang bisa dilakukan |
 |---|---|

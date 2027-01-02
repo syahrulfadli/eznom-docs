@@ -1,7 +1,8 @@
 # Daftar Perangkat yang Didukung
 
-Daftar ONT yang bisa dipantau dan diatur dari menu **ACS → ONT**. Cara menyambungkannya ada di
-[panduan ONT (ACS)](/panduan/pppoe/ont).
+Daftar ONT yang bisa dipantau dan diatur dari menu **ACS → ONT**, serta [OLT](#olt) yang bisa dipantau dari menu
+**ACS → OLT**. Cara menyambungkannya ada di [panduan ONT (ACS)](/panduan/pppoe/ont) dan
+[panduan OLT](/panduan/acs/olt).
 
 Diperiksa terakhir: **2 Januari 2027**.
 
@@ -119,4 +120,17 @@ sebutkan merek, model, dan firmware-nya. Label di daftar ONT hilang sendiri sete
 
 ## OLT
 
-Belum ada OLT yang bisa disambungkan. Menu **ACS → OLT** masih disiapkan.
+OLT yang bisa dipantau dari menu **ACS → OLT**. Cara menambahkannya ada di [panduan OLT](/panduan/acs/olt).
+
+| Merek | Model | Dibaca lewat |
+|---|---|---|
+| **HSAirpo** | HS-EPT1004 | Web dan Telnet |
+| **Tenda** | TES7002 | Web |
+| **HSGQ** | EPON | SNMP |
+| **HSGQ** | GPON | SNMP |
+| **V-SOL** | EPON, termasuk **Jo-Link** | SNMP |
+
+Semuanya hanya dipantau; pengaturan OLT belum bisa diubah dari eznom. OLT yang dibaca lewat SNMP masih baru,
+jadi kabari kami bila angkanya tidak cocok dengan halaman web OLT.
+
+OLT Anda tidak ada di daftar? Hubungi kami lewat **Bantuan** dan sebutkan merek, model, serta firmware-nya.

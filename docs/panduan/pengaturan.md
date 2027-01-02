@@ -84,7 +84,7 @@ Buka **Pengaturan → Sub-Pengguna**
 | **Peta Jaringan** | Objek dan kabel di [Peta Jaringan](/panduan/peta-jaringan) |
 | **Inventaris Barang** | Stok, pembelian, dan unit di [Inventaris Barang](/panduan/inventaris) |
 | **Akses Jarak Jauh** | Membuka dan menutup port Winbox router di server VPN eznom — lihat [Akses Jarak Jauh](/panduan/akses-jarak-jauh). Role Teknisi hanya bisa melihat |
-| **ACS — ONT** | Daftar ONT, restart, dan WiFi-nya — lihat [ONT (ACS)](/panduan/pppoe/ont#izin-sub-pengguna) |
+| **ACS — ONT & OLT** | Daftar ONT, restart, dan WiFi-nya, serta pemantauan OLT — lihat [ONT (ACS)](/panduan/pppoe/ont#izin-sub-pengguna) dan [OLT](/panduan/acs/olt#izin-sub-pengguna) |
 | **Monitor Interface** | Grafik trafik interface |
 | **Halaman Isolir** | Konfigurasi halaman isolir |
 | **Log Notifikasi** | Riwayat notifikasi ke pelanggan |

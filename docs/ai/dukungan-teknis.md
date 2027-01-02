@@ -126,7 +126,7 @@ Akun eznom (pemilik / tenant)
 └── Router A, Router B, ...   ← unit utama; tiap router punya datanya sendiri
     ├── PPPoE: Pelanggan, Profil, Grup, Billing, Kontrak, Peta, Backup & Pindah Pelanggan
     ├── Hotspot: Profil, Voucher, Template Kartu, Hotspot Users, Reseller, Top Up Reseller, Laporan
-    ├── ACS: ONT (OLT masih disiapkan)
+    ├── ACS: ONT, OLT (alpha, hanya memantau)
     ├── Keuangan & Insight Bisnis, Inventaris, Peta Jaringan
     ├── Remote Perangkat, Akses Jarak Jauh, Monitor Interface, Info VPN, Log Notifikasi
     └── Pengaturan Router (API, jatuh tempo, tenggang, isolir otomatis, portal reseller, backup)
@@ -836,8 +836,8 @@ Fitur berstatus **alpha**, hanya untuk paket yang memuat **Remote ONT (ACS)**.
 - **"ACS gagal disiapkan"**: minta klik **Coba lagi** sekali. Kalau tetap gagal → eskalasi.
 - **ONT tidak muncul**: tunggu 20 menit. Periksa internet ONT, ACS URL lengkap dengan `https://`,
   username/password ACS, dan Periodic Inform. Cek juga filter **Tanpa pelanggan**.
-- **Menu Perangkat ONT di grup PPPoE hilang**: pindah ke menu **ACS → ONT**. Menu **ACS → OLT** masih
-  disiapkan; belum ada tanggalnya.
+- **Menu Perangkat ONT di grup PPPoE hilang**: pindah ke menu **ACS → ONT**. Untuk **ACS → OLT**,
+  lihat 6.31.
 - **ONT tertulis "Tanpa pelanggan"**: bukan masalah. ONT tidak harus milik pelanggan PPPoE, tetap dipantau dan
   bisa diatur, dan tampil di semua router. Bisa diberi nama lewat menu ⋯ → **Beri nama**. Kalau ONT itu milik pelanggan, ONT-nya mode bridge atau username
   PPPoE-nya berbeda dari data pelanggan: menu ⋯ → **Hubungkan ke pelanggan**, cocokkan nomor seri dengan stiker ONT.
@@ -853,7 +853,7 @@ Fitur berstatus **alpha**, hanya untuk paket yang memuat **Remote ONT (ACS)**.
 - **"Apakah ONT merek/model X didukung?"**: jawab dari
   https://docs-eznom.noahresourcetech.com/panduan/acs/perangkat-didukung. Jangan menebak model yang tidak ada di
   sana. Kemampuan berbeda tiap model: ada yang lengkap sampai PPPoE, ada yang WiFi saja, ada yang baru bisa
-  dipantau dan direstart. OLT belum ada yang didukung.
+  dipantau dan direstart. Daftar OLT ada di halaman yang sama.
 - **Label Unsupported**: model atau firmware belum didukung; hanya status online yang terpantau. **Read-only**:
   datanya terbaca, tetapi WiFi dan PPPoE-nya belum bisa diatur; sebagian masih bisa direstart. Keduanya hilang
   sendiri setelah modelnya didukung. Minta merek, model, dan firmware-nya, lalu catat sebagai permintaan.
@@ -873,6 +873,28 @@ Fitur berstatus **alpha**, hanya untuk paket yang memuat **Remote ONT (ACS)**.
 
 Panduan: https://docs-eznom.noahresourcetech.com/panduan/pppoe/ont
 
+### 6.31 OLT (menu ACS)
+
+Fitur berstatus **alpha** dan **hanya memantau**. Butuh paket dengan **Remote ONT (ACS)** dan ACS yang sudah aktif.
+
+- **Jenis yang didukung**: HSAirpo HS-EPT1004, Tenda TES7002, HSGQ EPON dan GPON, V-SOL EPON termasuk Jo-Link.
+  Merek lain → minta merek, model, dan firmware-nya, lalu catat sebagai permintaan. Jangan menjanjikan tanggal.
+- **"ACS belum aktif"**: pemilik akun mengaktifkannya dulu di **ACS → ONT**.
+- **Tombol Tambah OLT tidak ada**: sub-pengguna tidak punya izin **Edit** di modul **ACS — ONT & OLT**.
+- **"Router ini tidak tersambung lewat VPN eznom"**: router memakai IP publik atau VPN lain. Pindahkan ke VPN
+  eznom di halaman **Info VPN**.
+- **"VPN router ini tidak terenkripsi"**: aktifkan IPsec (L2TP) atau cipher (OpenVPN) di router.
+- **Tes Koneksi timeout**: periksa IP OLT (harus bisa dibuka dari router itu), port web atau Telnet di
+  **Pengaturan lanjutan**, dan untuk OLT SNMP pastikan SNMP v2c aktif dengan community yang tepat.
+- **ONT tertulis "Belum dikenali"**: ONT itu belum melapor ke ACS, jadi nama pelanggannya belum diketahui. Status
+  dan RX Power-nya tetap benar.
+- **Jarak, uplink, atau sebab putus kosong**: merek OLT itu tidak melaporkannya.
+- **Aturan berkomentar "jalur OLT by eznom" di MikroTik**: dipasang eznom supaya OLT bisa dibaca. Jangan dihapus.
+- **Batas**: 16 OLT per akun.
+- **Jangan pernah meminta password OLT atau SNMP community di chat.**
+
+Panduan: https://docs-eznom.noahresourcetech.com/panduan/acs/olt
+
 ---
 
 ## 7. Yang tidak bisa dilakukan eznom (jawab jujur)
@@ -880,7 +902,8 @@ Panduan: https://docs-eznom.noahresourcetech.com/panduan/pppoe/ont
 - Membaca mutasi rekening bank otomatis. Transfer manual harus dicatat lewat **Catat Bayar**.
 - Mengirim WA lewat WhatsApp Business API resmi, atau membuka blokir nomor WhatsApp.
 - Menjadi RADIUS server atau mengelola perangkat non-MikroTik (OLT, router merek lain) lewat API.
-  Pengecualian: ONT yang didukung, lewat menu **ACS → ONT**.
+  Pengecualian: ONT yang didukung bisa diatur lewat menu **ACS → ONT**, dan OLT yang didukung bisa dipantau
+  (tidak diatur) lewat **ACS → OLT**.
 - Membuka port API router untuk aplikasi pihak ketiga lewat jalur eznom.
 - Menarik kuitansi yang sudah terkirim ke pelanggan, atau membatalkan pembayaran yang masuk lewat
   payment gateway (refund diurus di dashboard gateway).
@@ -910,6 +933,7 @@ alternatif yang ada (bila ada), dan tawarkan untuk mencatatnya sebagai permintaa
 | Buka port Winbox | Router → **Akses Jarak Jauh** |
 | Remote modem/perangkat | Router → **Remote Perangkat**, atau menu ⋯ pelanggan → **Remote Modem** |
 | Pantau RX Power (sering disebut redaman), restart, ganti WiFi, atau pasang internet di ONT pelanggan | Router → **ACS → ONT** |
+| Pantau OLT: ONT per port PON, LOS, RX Power | Router → **ACS → OLT** |
 | Riwayat pesan ke pelanggan | Router → **Log Notifikasi**, atau detail pelanggan → tab Notifikasi |
 | Hubungkan nomor WA, jadwal pengingat, SMTP | **Pengaturan → Notifikasi** |
 | Payment gateway / rekening transfer | **Pengaturan → Pembayaran** |
