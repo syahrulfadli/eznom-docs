@@ -39,6 +39,8 @@ Diperiksa terakhir: **2 Januari 2027**.
 | **WiFi** | Ganti nama dan password WiFi, serta menyalakan atau mematikan WiFi |
 | **PPPoE** | [Pasang internet dan ganti login PPPoE](/panduan/pppoe/ont#koneksi-wan) di ONT |
 
+Model yang hanya bisa dipantau dan direstart diberi label **Read-only** di halaman **ACS → ONT**.
+
 Tanda ✅ berarti modelnya mendukung. Sebagian tombol punya syarat tambahan, misalnya mode keamanan WiFi atau
 susunan WAN di ONT, jadi bisa saja tidak tampil di ONT tertentu.
 
@@ -92,7 +94,7 @@ tidak tampil.
 
 ONT lain yang mendukung **TR-069** tetap bisa disambungkan. Eznom menampilkan apakah ONT itu online, tetapi
 RX Power-nya belum tentu terbaca, dan ONT-nya belum bisa diatur. Di halaman **ACS → ONT**, ONT seperti itu diberi
-label **Unsupported** atau **Hanya dipantau**. Lihat [Arti label](/panduan/pppoe/ont#arti-label).
+label **Unsupported** atau **Read-only**. Lihat [Arti label](/panduan/pppoe/ont#arti-label).
 
 Ingin modelnya didukung? Sambungkan dulu satu ONT ke ACS, lalu hubungi kami lewat **Bantuan** di eznom dan
 sebutkan merek, model, dan firmware-nya. Label di daftar ONT hilang sendiri setelah modelnya didukung.

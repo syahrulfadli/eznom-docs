@@ -179,7 +179,7 @@ RX Power juga bisa dilihat di [Peta Pelanggan](/panduan/pppoe/peta#warna-marker)
 
 | Label | Arti |
 |---|---|
-| **Hanya dipantau** | Datanya terbaca, tetapi ONT belum bisa menerima perintah dari eznom |
+| **Read-only** | Datanya terbaca, tetapi WiFi dan PPPoE-nya belum bisa diatur dari eznom. Sebagian model masih bisa direstart; arahkan ke ikon **i** di sebelah label untuk melihatnya |
 | **Unsupported** | Model atau firmware-nya belum didukung. Status online tetap terpantau, tetapi RX Power tidak terbaca dan ONT belum bisa diatur |
 
 Labelnya hilang sendiri setelah modelnya didukung.
