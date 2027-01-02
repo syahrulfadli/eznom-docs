@@ -128,8 +128,9 @@ lagi, lalu Anda bisa mengulang dari awal.
 
 ## ONT yang Didukung
 
-Model dari **Huawei**, **ZTE**, **ZICG**, **ZTEG**, **RTEG**, **HWTC**, dan **YEKF** sudah didukung. Yang bisa
-diatur berbeda tiap model: ada yang lengkap sampai WiFi dan PPPoE, ada yang baru bisa dipantau dan direstart.
+Model dari **Huawei**, **ZTE**, **ZICG**, **ZTEG**, **CIOT**, **RTEG**, **HWTC**, dan **YEKF** sudah didukung.
+Yang bisa diatur berbeda tiap model: ada yang lengkap sampai WiFi dan PPPoE, ada yang WiFi saja, dan ada yang baru
+bisa dipantau dan direstart.
 Tombol yang belum didukung tidak ditampilkan.
 
 Model, firmware, dan kemampuannya ada di

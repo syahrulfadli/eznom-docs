@@ -852,11 +852,11 @@ Fitur berstatus **alpha**, hanya untuk paket yang memuat **Remote ONT (ACS)**.
   keliru (harus TR069, DHCP, VLAN yang sama).
 - **"Apakah ONT merek/model X didukung?"**: jawab dari
   https://docs-eznom.noahresourcetech.com/panduan/acs/perangkat-didukung. Jangan menebak model yang tidak ada di
-  sana. Kemampuan berbeda tiap model: sebagian baru bisa dipantau dan direstart, belum bisa diubah WiFi-nya.
-  OLT belum ada yang didukung.
-- **Label Unsupported**: model atau firmware belum didukung; hanya status online yang terpantau. **Hanya
-  dipantau**: datanya terbaca, tetapi belum bisa menerima perintah. Keduanya hilang sendiri setelah modelnya
-  didukung. Minta merek, model, dan firmware-nya, lalu catat sebagai permintaan.
+  sana. Kemampuan berbeda tiap model: ada yang lengkap sampai PPPoE, ada yang WiFi saja, ada yang baru bisa
+  dipantau dan direstart. OLT belum ada yang didukung.
+- **Label Unsupported**: model atau firmware belum didukung; hanya status online yang terpantau. **Read-only**:
+  datanya terbaca, tetapi WiFi dan PPPoE-nya belum bisa diatur; sebagian masih bisa direstart. Keduanya hilang
+  sendiri setelah modelnya didukung. Minta merek, model, dan firmware-nya, lalu catat sebagai permintaan.
 - **Tombol restart/WiFi tidak ada atau terkunci**: model belum didukung, masih ada perintah yang
   berjalan, ONT di atas batas paket, atau sub-pengguna tidak punya izin **Edit**.
 - **Tombol Pasang internet tidak ada**: ONT sudah punya koneksi internet, atau modelnya belum mendukung.

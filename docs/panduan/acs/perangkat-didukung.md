@@ -21,15 +21,23 @@ Diperiksa terakhir: **2 Januari 2027**.
 | **ZTE** | F460 (V9.0) | ✅ | ✅ | — | — |
 | **ZTE** | F477 | ✅ | ✅ | — | — |
 | **ZTE** | F477V2 EPON | ✅ | ✅ | — | — |
+| **ZTE** | F663NV3a | ✅ | ✅ | — | — |
 | **ZICG** | F670L XPON | ✅ | ✅ | ✅ | ✅ |
 | **ZICG** | SIGMA ZX-F609V9 | ✅ | ✅ | ✅ | ✅ |
 | **ZICG** | ZX-F663NV3a XPON | ✅ | ✅ | ✅ | ✅ |
 | **ZICG** | SIGMA ZX-F663NV9 | ✅ | ✅ | ✅ | ✅ |
+| **ZICG** | SIGMA ZX-F663NV3a | ✅ | ✅ | ✅ | — |
+| **ZICG** | GM220-S | ✅ | ✅ | ✅ | — |
+| **ZICG** | F650 | ✅ | ✅ | — | — |
+| **ZICG** | F663NV3A | ✅ | ✅ | — | — |
+| **ZICG** | SIGMA GM220-S XPON | ✅ | ✅ | — | — |
+| **ZICG** | SIGMA Z99LX XPON | ✅ | ✅ | — | — |
 | **ZTEG** | F670L | ✅ | ✅ | ✅ | ✅ |
 | **ZTEG** | F663NV3a | ✅ | ✅ | — | — |
 | **ZTEG** | CL601 | ✅ | ✅ | — | — |
-| **RTEG** | NN-F663NV3a | ✅ | ✅ | — | — |
-| **HWTC** | AZV-63V6 | ✅ | ✅ | — | — |
+| **CIOT** | GM220-S | ✅ | ✅ | ✅ | — |
+| **RTEG** | NN-F663NV3a | ✅ | ✅ | ✅ | — |
+| **HWTC** | AZV-63V6 | ✅ | ✅ | ✅ | — |
 | **YEKF** | F677 | ✅ | ✅ | — | — |
 
 | Kolom | Artinya |
@@ -73,14 +81,22 @@ Model yang sama bisa punya versi perangkat dan firmware berbeda. Ini versi yang 
 | **ZTE** | F460 | V9.0 | V9.0.0P2T9 |
 | **ZTE** | F477 | V8.0 | V8.0.0P2T9 |
 | **ZTE** | F477V2 EPON | V2.0 | V2.0.0P2T9 |
+| **ZTE** | F663NV3a | V3.1 | V1.0.0P1T6 |
 | **ZICG** | F670L XPON | V1.1.01 | V1.1.20P1T4 |
 | **ZICG** | SIGMA ZX-F609V9 | V9.0 | V9.0.10P1T1 |
 | **ZICG** | ZX-F663NV3a XPON | V2.0 (GM219) | TM-V2.2.0 |
 | **ZICG** | ZX-F663NV3a XPON | V9.0 | V9.0.10P1T1 |
 | **ZICG** | SIGMA ZX-F663NV9 | V9.0 | V9.0.10P1T1 |
+| **ZICG** | SIGMA ZX-F663NV3a | V9.0 | V9.0.10P1T1 |
+| **ZICG** | GM220-S | V9.0 | V9.0.10P1T1 |
+| **ZICG** | F650 | V3.1 | V3.0.0P1T12 |
+| **ZICG** | F663NV3A | V3.0 | V3.0.10P1T1 |
+| **ZICG** | SIGMA GM220-S XPON | V9.0 | V9.0 |
+| **ZICG** | SIGMA Z99LX XPON | V9.0 | V9.0.0P1T6 |
 | **ZTEG** | F670L | V1.1.01 | V1.1.20P1T4 |
 | **ZTEG** | F663NV3a | V3.1 | V1.0.0P1T6 |
 | **ZTEG** | CL601 | V9.0 | V9.0.0P1T6 |
+| **CIOT** | GM220-S | V9.0 | V9.0.10P1T1 |
 | **RTEG** | NN-F663NV3a | V9.0 | V9.0.10P1T1 |
 | **HWTC** | AZV-63V6 | V1.1.01 | V1.1.20P1T4 |
 | **YEKF** | F677 | V9.0 | V9.0.0P10T12 |
